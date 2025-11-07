@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+
+# Environment & virtualenvs
+.env
+.env.*
+*.env
+venv/
+.venv/
+
+# Logs & diagnostics
+*.log
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Editor & OS
+.DS_Store
+.idea/
+.lsp/
+.vscode/
+
+# Project secrets & generated files
+pr_agent/settings/.secrets.toml
+docs/.cache/
+.qodo
+poetry.lock

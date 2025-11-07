@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pr-agent"
+version = "0.1.0"
+description = "Minimal PR review agent for GitHub and GitLab."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Minimal PR-Agent Maintainers" }]
+keywords = ["pull-request", "review", "openai"]
+dependencies = [
+  "google-generativeai>=0.7",
+  "openai>=1.12",
+  "requests>=2.31",
+]
+
+[project.urls]
+homepage = "https://github.com/qodo-ai/pr-agent"
+
+[project.scripts]
+pr-agent = "pr_agent.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pr_agent*"]
