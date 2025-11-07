@@ -1,0 +1,54 @@
+# Qodo Merge manifest example
+manifest:
+  name: qodo-merge-default
+  version: 1
+  description: Basic Qodo Merge CLI profile that can be extended per repo.
+
+# Built-in defaults from the Python package stay in place via package:// links.
+extends:
+  - package://pr_agent/settings/configuration.toml
+  - package://pr_agent/settings/ignore.toml
+  - package://pr_agent/settings/generated_code_ignore.toml
+  - package://pr_agent/settings/language_extensions.toml
+
+# Runtime configuration tweaks focused on Qodo Merge usage.
+config:
+  git_provider: github
+  model: gemini/gemini-1.5-flash
+  fallback_models:
+    - gemini/gemini-1.5-flash
+  publish_output: true
+  publish_output_progress: true
+  ai_timeout: 120
+  response_language: en-US
+  temperature: 0.2
+  verbosity_level: 0
+  disable_auto_feedback: false
+  output_relevant_configurations: false
+
+pr_reviewer:
+  require_tests_review: true
+  require_security_review: true
+  publish_output_no_suggestions: true
+  persistent_comment: true
+  final_update_message: true
+
+pr_description:
+  publish_labels: false
+  add_original_user_description: true
+  enable_pr_diagram: true
+  final_update_message: true
+
+pr_code_suggestions:
+  focus_only_on_problems: true
+  commitable_code_suggestions: false
+  apply_suggestions_checkbox: true
+  publish_output_no_suggestions: true
+  parallel_calls: true
+
+github:
+  deployment_type: user
+  ratelimit_retries: 5
+  base_url: https://api.github.com
+  publish_inline_comments_fallback_with_verification: true
+
