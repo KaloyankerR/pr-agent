@@ -19,16 +19,32 @@ pip install -e .
 ### Usage
 
 ```bash
-export OPENAI_API_KEY=sk-...
 export GITHUB_TOKEN=ghp_...
+export GEMINI_API_KEY=ai-...
 
 pr-agent --pr-url https://github.com/org/repo/pull/42 review
 pr-agent --pr-url https://gitlab.com/group/project/-/merge_requests/7 describe
+pr-agent --pr-url https://github.com/org/repo/pull/42 improve
 pr-agent --pr-url <url> ask "Is the API backwards compatible?"
 ```
 
-- Set `PR_AGENT_MODEL` to change the OpenAI model (default `gpt-4o-mini`).
+- Supported commands: `review`, `review --dry-run`, `describe`, `improve`, `ask`.
+- Set `PR_AGENT_MODEL` to change the model (default `gpt-4o-mini`; use `gemini-*` with `GEMINI_API_KEY`).
 - Pass `--dry-run` to print the generated output without publishing it back to the provider.
+- Copy `example.env` to `.env` to manage credentials and defaults.
+
+### Makefile shortcuts
+
+Once the virtual environment is ready you can drive PR Agent through `make` (the targets source `.env` automatically):
+
+```bash
+make review PR_URL=https://github.com/org/repo/pull/42
+make review-dry-run PR_URL=https://github.com/org/repo/pull/42
+make describe PR_URL=https://gitlab.com/group/project/-/merge_requests/7
+make improve PR_URL=https://github.com/org/repo/pull/42
+make ask PR_URL=<url> ARGS='"Is the API backwards compatible?"'
+make list-models
+```
 
 ### Architecture
 
