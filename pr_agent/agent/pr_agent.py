@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-import asyncio
 import shlex
-from typing import Iterable, Sequence
+from typing import Sequence
 
-from ..git_providers import ProviderError, get_provider
-from ..tools import ask, describe, improve, review
+from ..git_providers import get_provider
+from ..tools import ask, code, describe, improve, review
 
-COMMANDS: tuple[str, ...] = ("review", "describe", "improve", "ask")
+COMMANDS: tuple[str, ...] = ("review", "describe", "improve", "ask", "code")
 
 
 class PRAgent:
@@ -37,6 +36,8 @@ class PRAgent:
         elif command == "ask":
             question = " ".join(args)
             await ask.run(pr, provider, question, publish=self.publish)
+        elif command == "code":
+            await code.run(pr, provider, filters=args, publish=self.publish)
         else:  # pragma: no cover - defensive
             return False
 
