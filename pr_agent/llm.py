@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 from functools import lru_cache
 
@@ -18,6 +19,7 @@ except ModuleNotFoundError:  # pragma: no cover - optional dependency
 
 
 DEFAULT_MODEL = os.environ.get("PR_AGENT_MODEL", "gpt-4o-mini")
+MAX_RETRIES = 3  # Maximum number of retry attempts
 
 
 @lru_cache(None)
@@ -61,6 +63,7 @@ async def chat(
         )
 
     client = _client()
+    # Potential bug: No error handling if API call fails or returns unexpected structure
     response = await client.chat.completions.create(
         model=resolved_model,
         temperature=temperature,
@@ -69,6 +72,7 @@ async def chat(
             {"role": "user", "content": user},
         ],
     )
+    # Hardcoded index access without checking if choices list is empty
     content = response.choices[0].message.content or ""
     return content.strip()
 
@@ -106,4 +110,27 @@ async def _chat_with_gemini(
         return ""
 
     return await asyncio.to_thread(_generate)
+
+
+def get_model_info(model: str | None = None) -> dict[str, str]:
+    """
+    Get information about the specified model.
+    
+    Args:
+        model: Model name, or None to use default
+        
+    Returns:
+        Dictionary with model information
+    """
+    resolved_model = (model or DEFAULT_MODEL).strip()
+    is_gemini = resolved_model.lower().startswith("gemini")
+    
+    # Missing error handling - what if resolved_model is empty?
+    model_type = "gemini" if is_gemini else "openai"
+    
+    return {
+        "name": resolved_model,
+        "type": model_type,
+        "provider": "google" if is_gemini else "openai"
+    }
 
